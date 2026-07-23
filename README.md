@@ -15,6 +15,23 @@ By implementing community conventions in a standardized metadata format, this ex
 
 This work is funded by the German Research Foundation (DFG) in the frame of the National Research Data Infrastructure program [NFDI4Earth](https://www.nfdi4earth.de/) (project number: 460036893).
 
+## Citation
+Wang, J., Huang, X., Maydhisudhiwongs, P., Letard, M., Teuscher, B., Gyawali, P., Werner, M., and Anders, K.: topo4d: Topographic 4D STAC Extension for Curating and Cataloging Multi-Source Geospatial Time Series Datasets, ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci., XI-2-2026, 545–552, [https://doi.org/10.5194/isprs-annals-XI-2-2026-545-2026](https://doi.org/10.5194/isprs-annals-XI-2-2026-545-2026), 2026. 
+
+**BibTeX**
+```bibtex
+@Article{isprs-annals-XI-2-2026-545-2026,
+AUTHOR = {Wang, J. and Huang, X. and Maydhisudhiwongs, P. and Letard, M. and Teuscher, B. and Gyawali, P. and Werner, M. and Anders, K.},
+TITLE = {topo4d: Topographic 4D STAC Extension for Curating and Cataloging Multi-Source Geospatial Time Series Datasets},
+JOURNAL = {ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+VOLUME = {XI-2-2026},
+YEAR = {2026},
+PAGES = {545--552},
+URL = {https://isprs-annals.copernicus.org/articles/XI-2-2026/545/2026/},
+DOI = {10.5194/isprs-annals-XI-2-2026-545-2026}
+}
+```
+
 ## Examples
 
 - [Multi-sensor point clouds*](./examples/Isar/): Shows integration with mult-sensor point clouds and processing products
