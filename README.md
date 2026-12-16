@@ -111,7 +111,7 @@ The `topo4d:productmeta` object describes derived data products:
 | product_name  | String      | Product identifier (e.g., "M3C2", "DEM", "Mesh") |
 | param         | Object      | Processing parameters specific to the product type |
 | derived_from  | Link Object or String (URI) | Reference to source data or processing chain |
-| product_level | String      | Processing level following [Processing Extension](https://github.com/stac-extensions/processing?tab=readme-ov-file#suggested-processing-levels) (L0, L1, L2, etc.) |
+| product_level | String      | Processing level following [Processing Levels](#processing-levels) |
 
 ### External Asset References
 
@@ -183,6 +183,21 @@ For multi-epoch datasets, use `topo4d:trafometa` to document co-registration:
   "registration_error": 0.015
 }
 ```
+
+### Processing Levels
+
+Use `topo4d:productmeta.product_level` to give the processing level of a product. It has the same definition and values as `processing:level` in the [Processing Extension](https://github.com/stac-extensions/processing?tab=readme-ov-file#suggested-processing-levels). The suggested levels for point clouds and their derived products are:
+
+| Level | Meaning for point clouds | Examples |
+|-------|--------------------------|----------|
+| RAW | Instrument or vendor data as recorded | RIEGL `.rxp`, raw GNSS/IMU logs, raw UAV images (UPH), raw ULS records |
+| L0 | Points reconstructed at full resolution, not georeferenced (scanner or project coordinates, not registered) | Single TLS scans in the scanner's own coordinate system, ULS strips before georeferencing |
+| L1 | Georeferenced point cloud in physical units at full resolution. | Registered TLS scans, strip-adjusted ULS, Georeferenced UPH point clouds, Co-registered multi-temporal point clouds |
+| L2 | New per-point variables at the same locations as the L1 source | Classification, normals, roughness, M3C2 distances at core points |
+| L3 | Spatially and/or temporally resampled data (i.e., derived from level 1 or 2 products). | DEM/DSM/DoD rasters, voxel grids, subsampled clouds, meshes, temporal composites |
+| L4 | Model output or analysis results of lower-level data (i.e.,variables that are not directly measured by the instruments, but are derived from these measurements) | Volume change, erosion/deposition rates, 4D objects-by-change, time series clustering |
+
+
 
 ### Coordinate System Management
 

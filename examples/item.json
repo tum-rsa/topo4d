@@ -154,7 +154,7 @@
         "filter": "vegetation removed"
       },
       "derived_from": "https://example.com/examples/file.xyz",
-      "product_level": "L1"
+      "product_level": "L3"
     }
   },
   "links": [
