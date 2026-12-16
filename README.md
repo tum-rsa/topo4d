@@ -197,8 +197,6 @@ Use `topo4d:productmeta.product_level` to give the processing level of a product
 | L3 | Spatially and/or temporally resampled data (i.e., derived from level 1 or 2 products). Such re-sampling may include averaging and compositing. | DEM/DSM/DoD rasters, voxel grids, subsampled clouds, meshes, temporal composites |
 | L4 | Model output or analysis results of lower-level data (i.e.,variables that are not directly measured by the instruments, but are derived from these measurements) | Volume change, erosion/deposition rates, 4D objects-by-change, time series clustering |
 
-
-
 ### Coordinate System Management
 
 - **Use proj:code** from the [Projection extension](https://github.com/stac-extensions/projection?tab=readme-ov-file#fields) for spatial reference system identification
