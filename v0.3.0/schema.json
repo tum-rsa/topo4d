@@ -1,0 +1,353 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json#",
+  "title": "Topo4D Extension",
+  "description": "STAC Topo4D Extension for STAC Items and STAC Collections.",
+  "oneOf": [
+    {
+      "$comment": "This is the schema for STAC Items.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/stac_extensions"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "properties",
+            "assets"
+          ],
+          "properties": {
+            "type": {
+              "const": "Feature"
+            },
+            "properties": {
+              "allOf": [
+                {
+                  "$comment": "Only datetime and topo4d:data_type are required; all other fields are optional.",
+                  "required": [
+                    "datetime",
+                    "topo4d:data_type"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/fields"
+                }
+              ]
+            },
+            "assets": {
+              "$comment": "This validates the fields in Item Assets, but does not require them.",
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/fields"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "$comment": "This is the schema for STAC Collections.",
+      "type": "object",
+      "allOf": [
+        {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "Collection"
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/stac_extensions"
+        },
+        {
+          "$comment": "Validates the topo4d summaries whenever summaries are present.",
+          "properties": {
+            "summaries": {
+              "$ref": "#/definitions/CollectionSummaryFields"
+            }
+          }
+        }
+      ],
+      "anyOf": [
+        {
+          "$comment": "This is the schema for the top-level fields in a Collection.",
+          "$ref": "#/definitions/fields"
+        },
+        {
+          "$comment": "This validates the fields in Collection Assets, but does not require them.",
+          "required": [
+            "assets"
+          ],
+          "properties": {
+            "assets": {
+              "type": "object",
+              "not": {
+                "additionalProperties": {
+                  "not": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/require_any_field"
+                      },
+                      {
+                        "$ref": "#/definitions/fields"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "This is the schema for the fields in Item Asset Definitions. It doesn't require any fields.",
+          "required": [
+            "item_assets"
+          ],
+          "properties": {
+            "item_assets": {
+              "type": "object",
+              "not": {
+                "additionalProperties": {
+                  "not": {
+                    "allOf": [
+                      {
+                        "$ref": "#/definitions/require_any_field"
+                      },
+                      {
+                        "$ref": "#/definitions/fields"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "stac_extensions": {
+      "type": "object",
+      "required": [
+        "stac_extensions"
+      ],
+      "properties": {
+        "stac_extensions": {
+          "type": "array",
+          "contains": {
+            "const": "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
+          }
+        }
+      }
+    },
+    "require_any_field": {
+      "$comment": "anyOf over all fields: used to detect that an asset uses topo4d at all. It does not make any field required.",
+      "anyOf": [
+        {"required": ["topo4d:data_type"]},
+        {"required": ["topo4d:timezone"]},
+        {"required": ["topo4d:acquisition_mode"]},
+        {"required": ["topo4d:duration"]},
+        {"required": ["topo4d:orientation"]},
+        {"required": ["topo4d:spatial_resolution"]},
+        {"required": ["topo4d:positional_accuracy"]},
+        {"required": ["topo4d:global_trafo"]},
+        {"required": ["topo4d:trafometa"]},
+        {"required": ["topo4d:productmeta"]}
+      ]
+    },
+    "matrix4x4": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {"type": "number"}
+      }
+    },
+    "matrix3x4": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {"type": "number"}
+      }
+    },
+    "matrix3x3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"}
+      }
+    },
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "link_or_uri": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        {
+          "type": "object",
+          "required": ["href"],
+          "properties": {
+            "href": {"type": "string", "format": "uri-reference"},
+            "rel": {"type": "string"},
+            "type": {"type": "string"},
+            "title": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "fields": {
+      "$comment": "All fields defined here can be used in different contexts. Collection Summary fields are defined separately in CollectionSummaryFields.",
+      "type": "object",
+      "properties": {
+        "topo4d:data_type": {
+          "type": "string",
+          "description": "The type of data, e.g., pointcloud, mesh, raster, vector, text, other (Item Property - REQUIRED)"
+        },
+        "topo4d:timezone": {
+          "type": "string",
+          "description": "The timezone of the data collection, e.g., UTC+1, Europe/Munich"
+        },
+        "topo4d:acquisition_mode": {
+          "type": "string",
+          "description": "The mode of acquisition, e.g., ULS, UPH, TLS, MLS"
+        },
+        "topo4d:duration": {
+          "type": "number",
+          "description": "The duration of the acquisition in seconds"
+        },
+        "topo4d:orientation": {
+          "type": "string",
+          "description": "Survey pattern of the acquisition",
+          "examples": ["Nadir", "Oblique", "Nadir+Oblique"]
+        },
+        "topo4d:spatial_resolution": {
+          "type": "number",
+          "description": "The spatial resolution in meters, e.g., sampling interval or grid spacing"
+        },
+        "topo4d:positional_accuracy": {
+          "type": "number",
+          "description": "The coordinate uncertainty in meters caused by measurement or processing"
+        },
+        "topo4d:global_trafo": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 transformation matrix for 3D georeferencing (row-major)"
+        },
+        "topo4d:trafometa": {
+          "type": "object",
+          "description": "An object including all relevant meta information for transformation",
+          "required": ["reference_epoch"],
+          "properties": {
+            "reference_epoch": {
+              "$ref": "#/definitions/link_or_uri",
+              "description": "Link to another item or resource representing the reference epoch"
+            },
+            "registration_error": {
+              "type": "number",
+              "description": "Root mean square error of co-registration in meters"
+            },
+            "transformation": {
+              "$ref": "#/definitions/matrix4x4",
+              "description": "4x4 transformation matrix (preferred)"
+            },
+            "affine_transformation": {
+              "description": "A 4x4 or 3x4 matrix representing the affine transformation",
+              "oneOf": [
+                {"$ref": "#/definitions/matrix4x4"},
+                {"$ref": "#/definitions/matrix3x4"}
+              ]
+            },
+            "rotation": {
+              "$ref": "#/definitions/matrix3x3",
+              "description": "A 3x3 matrix specifying the rotation to apply"
+            },
+            "translation": {
+              "$ref": "#/definitions/vector3",
+              "description": "A vector specifying the translation to apply"
+            },
+            "reduction_point": {
+              "$ref": "#/definitions/vector3",
+              "description": "A translation vector to apply before applying rotation and scaling"
+            }
+          }
+        },
+        "topo4d:productmeta": {
+          "type": "object",
+          "description": "Exists if this item is a generated product",
+          "properties": {
+            "product_name": {
+              "type": "string",
+              "description": "e.g., M3C2, DEM, Mesh"
+            },
+            "param": {
+              "type": "object",
+              "description": "Product-related processing parameters"
+            },
+            "derived_from": {
+              "$ref": "#/definitions/link_or_uri",
+              "description": "Reference to the source data or processing chain"
+            },
+            "product_level": {
+              "type": "string",
+              "description": "Processing level, e.g., L0, L1, L2"
+            }
+          }
+        }
+      },
+      "patternProperties": {
+        "^(?!topo4d:)": {}
+      },
+      "additionalProperties": false
+    },
+    "CollectionSummaryFields": {
+      "$comment": "Values follow STAC Core summary forms (array or range object), so they validate against both STAC Core and topo4d.",
+      "type": "object",
+      "properties": {
+        "num_items": {
+          "description": "Number of items in the collection, e.g., [150]",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {"type": "integer", "minimum": 0}
+        },
+        "timestamp_list": {
+          "type": "array",
+          "description": "List of acquisition timestamps",
+          "items": {"type": "string"}
+        },
+        "temporal_resolution": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Temporal resolution of multiple acquisitions, e.g., [\"monthly\"], [\"6hr\"]",
+          "items": {"type": "string"}
+        },
+        "attribute_list": {
+          "type": "array",
+          "description": "List of attributes, e.g., [\"intensity\", \"R\", \"G\", \"B\", \"cls_label\"]",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}
