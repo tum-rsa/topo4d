@@ -192,9 +192,9 @@ Use `topo4d:productmeta.product_level` to give the processing level of a product
 |-------|--------------------------|----------|
 | RAW | Instrument or vendor data as recorded | RIEGL `.rxp`, raw GNSS/IMU logs, raw UAV images (UPH), raw ULS records |
 | L0 | Points reconstructed at full resolution, not georeferenced (scanner or project coordinates, not registered) | Single TLS scans in the scanner's own coordinate system, ULS strips before georeferencing |
-| L1 | Georeferenced point cloud in physical units at full resolution. | Registered TLS scans, strip-adjusted ULS, Georeferenced UPH point clouds, Co-registered multi-temporal point clouds |
+| L1 | Unpacked, reformatted level 0 data, with all supplemental information to be used in subsequent processing appended, such as georeferencing, co-registration. Data is generally presented as full time/space resolution. | Registered TLS scans, strip-adjusted ULS, Georeferenced UPH point clouds, Co-registered multi-temporal point clouds |
 | L2 | New per-point variables at the same locations as the L1 source | Classification, normals, roughness, M3C2 distances at core points |
-| L3 | Spatially and/or temporally resampled data (i.e., derived from level 1 or 2 products). | DEM/DSM/DoD rasters, voxel grids, subsampled clouds, meshes, temporal composites |
+| L3 | Spatially and/or temporally resampled data (i.e., derived from level 1 or 2 products). Such re-sampling may include averaging and compositing. | DEM/DSM/DoD rasters, voxel grids, subsampled clouds, meshes, temporal composites |
 | L4 | Model output or analysis results of lower-level data (i.e.,variables that are not directly measured by the instruments, but are derived from these measurements) | Volume change, erosion/deposition rates, 4D objects-by-change, time series clustering |
 
 
