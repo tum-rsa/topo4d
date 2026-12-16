@@ -2,6 +2,9 @@
   "type": "Collection",
   "id": "Isar_pointclouds_collection",
   "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
+  ],
   "description": "### Isar Point Clouds Collection\n\nA collection of point clouds from Isar riverbank, near Wallgau, Germany.\n",
   "links": [
     {
@@ -61,18 +64,16 @@
     }
   ],
   "summaries": {
-    "num_items": {
-      "count": 3
-    },
-    "timestamp_list": {
-      "list": [
-        "2024-08-12T00:00:00",
-        "2024-11-05T00:00:00",
-        "2025-03-25T00:00:00"
-      ]
-    },
-    "temporal_resolution": {
-      "resolution": "half-annual"
-    }
+    "num_items": [
+      3
+    ],
+    "timestamp_list": [
+      "2024-08-12T00:00:00",
+      "2024-11-05T00:00:00",
+      "2025-03-25T00:00:00"
+    ],
+    "temporal_resolution": [
+      "half-annual"
+    ]
   }
 }

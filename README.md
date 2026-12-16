@@ -1,7 +1,7 @@
 # Topographic 4D Extension Specification
 
 - **Title:** Topographic 4D
-- **Identifier:** <https://tum-rsa.github.io/topo4d/v0.2.0/schema.json>
+- **Identifier:** <https://tum-rsa.github.io/topo4d/v0.3.0/schema.json>
 - **Field Name Prefix:** topo4d
 - **Scope:** Item, Collection
 - **Extension [Maturity Classification](https://github.com/radiantearth/stac-spec/tree/master/extensions/README.md#extension-maturity):** Proposal
@@ -55,11 +55,22 @@ The fields in the table below can be used in these parts of STAC documents:
 
 ### Collection Summaries
 
-| Field Name          | Type    | Description                                                             |
-|---------------------|---------|-------------------------------------------------------------------------|
-| num_items           | Integer | Number of items in the collection                                       |
-| timestamp_list      | Array   | List of acquisition timestamps for temporal overview                    |
-| temporal_resolution | String  | Temporal resolution of multiple acquisition (e.g., monthly, weekly, 1hr) |
+STAC Core only allows arrays, range objects or JSON Schema objects as summary values, so single values are wrapped in an array (e.g., `[150]` instead of `150`).
+
+| Field Name | Type | Description |
+|---|---|---|
+| num_items | \[Integer] | Number of items in the collection, e.g., `[150]` |
+| timestamp_list | \[String] | List of acquisition timestamps (ISO 8601) for temporal overview |
+| temporal_resolution | \[String] | Temporal resolution of multiple acquisitions, e.g., `["monthly"]`, `["6hr"]` |
+| attribute_list | \[String] | List of attributes, e.g., `["intensity", "R", "G", "B", "cls_label"]` |
+
+```json
+"summaries": {
+  "num_items": [150],
+  "timestamp_list": ["2024-08-12T00:00:00Z", "2024-08-12T06:00:00Z"],
+  "temporal_resolution": ["6hr"]
+}
+```
 
 ### Item Properties
 
@@ -67,13 +78,13 @@ The fields in the table below can be used in these parts of STAC documents:
 |---------------------------|---------|--------------------------------|
 | datetime                  | String  | **REQUIRED.** Timestamp of data collection (ISO 8601 format) |
 | topo4d:data_type          | String  | **REQUIRED.** The type of data: pointcloud, mesh, raster, vector, text |
-| topo4d:timezone                 | String  | Timezone of the data collection, e.g., "UTC+1", "Europe/Munich" |
+| topo4d:timezone           | String  | Timezone of the data collection, e.g., "UTC+1", "Europe/Munich" |
 | topo4d:acquisition_mode   | String  | Acquisition method, such as "ULS", "UPH", "TLS", refer to [topo4d:acquisition_mode](#field-usage-guidelines) |
 | topo4d:duration           | Number  | Time duration of the measurement in seconds |
 | topo4d:spatial_resolution | Number  | Spatial resolution in meters (sampling interval or grid spacing) |
 | topo4d:positional_accuracy | Number  | The coordinate uncertainty (in meters) caused by measurement or processing |
-| topo4d:orientation        | String  | Survey pattern: "Nadir", "Oblique", "Nadir+Oblique" |
-| topo4d:global_trafo       | Array   | 4x4 transformation matrix for 3D point cloud georeferencing |
+| topo4d:orientation        | String  | Survey pattern, e.g., "Nadir", "Oblique", "Nadir+Oblique" |
+| topo4d:global_trafo       | \[\[Number]] | 4x4 transformation matrix (row-major) for 3D point cloud georeferencing |
 | topo4d:trafometa          | [Object](#trafometa-object) | Metadata for inter-epoch transformations and co-registration |
 | topo4d:productmeta        | [Object](#productmeta-object) | Metadata for derived products including processing parameters |
 
@@ -83,13 +94,13 @@ The `topo4d:trafometa` object contains transformation metadata for multi-epoch a
 
 | Field Name            | Type   | Description  |
 |-----------------------|--------|------------------------------------|
-| reference_epoch       | Object/Link | **REQUIRED.** Reference to the temporal reference dataset |
+| reference_epoch       | Link Object or String (URI) | **REQUIRED.** Reference to the temporal reference dataset |
 | registration_error    | Number | Root mean square error of co-registration in meters |
-| transformation        | Array  | 4x4 transformation matrix (preferred method) |
-| affine_transformation | Array  | Alternative 4x4 or 3x4 affine transformation matrix |
-| rotation              | Array  | 3x3 rotation matrix (when transformation not provided) |
-| translation           | Array  | 3D translation vector (when transformation not provided) |
-| reduction_point       | Array  | Origin shift for numerical stability |
+| transformation        | \[\[Number]] | 4x4 transformation matrix (preferred method) |
+| affine_transformation | \[\[Number]] | Alternative 4x4 or 3x4 affine transformation matrix |
+| rotation              | \[\[Number]] | 3x3 rotation matrix (when transformation not provided) |
+| translation           | \[Number] | 3D translation vector (when transformation not provided) |
+| reduction_point       | \[Number] | 3D origin shift for numerical stability |
 
 #### productmeta Object
 
@@ -99,7 +110,7 @@ The `topo4d:productmeta` object describes derived data products:
 |---------------|-------------|---------------------|
 | product_name  | String      | Product identifier (e.g., "M3C2", "DEM", "Mesh") |
 | param         | Object      | Processing parameters specific to the product type |
-| derived_from  | Object/Link | Reference to source data or processing chain |
+| derived_from  | Link Object or String (URI) | Reference to source data or processing chain |
 | product_level | String      | Processing level following [Processing Extension](https://github.com/stac-extensions/processing?tab=readme-ov-file#suggested-processing-levels) (L0, L1, L2, etc.) |
 
 ### External Asset References
@@ -192,7 +203,7 @@ The topo4d extension is designed to work alongside existing STAC extensions:
 - [Point Cloud Extension](https://github.com/stac-extensions/pointcloud/tree/main)
 ```json
 "stac_extensions": [
-  "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json",
+  "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json",
   "https://stac-extensions.github.io/pointcloud/v2.0.0/schema.json"
 ],
 "pc:count": 1500000,
@@ -205,7 +216,7 @@ The topo4d extension is designed to work alongside existing STAC extensions:
 - [Projection Extension](https://github.com/stac-extensions/projection?tab=readme-ov-file#fields)
 ```json
 "stac_extensions": [
-  "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json",
+  "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json",
   "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
 ],
 "proj:code": "EPSG:25832",
@@ -215,7 +226,7 @@ The topo4d extension is designed to work alongside existing STAC extensions:
 - [Timestamps Extension](https://github.com/stac-extensions/timestamps)
 ```json
 "stac_extensions": [
-  "https://tum-rsa.github.io/topo4d/v0.2.0/schema.jsonn",
+  "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json",
   "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json"
 ],
 "datetime": "2024-08-12T10:30:00Z",

@@ -2,7 +2,7 @@
   "stac_version": "1.0.0",
   "stac_extensions": [
     "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json",
-    "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json",
+    "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json",
     "https://stac-extensions.github.io/pointcloud/v1.0.0/schema.json"
   ],
   "type": "Collection",
@@ -69,23 +69,17 @@
     }
   },
   "summaries": {
-    "num_items": {
-      "count": [
-        3
-      ]
-    },
-    "timestamp_list": {
-      "list": [
-        "2015-06-23T00:00:00Z",
-        "2017-01-15T12:30:45Z",
-        "2019-07-10T13:44:56Z"
-      ]
-    },
-    "temporal_resolution": {
-      "resolution": [
-        "monthly"
-      ]
-    }
+    "num_items": [
+      3
+    ],
+    "timestamp_list": [
+      "2015-06-23T00:00:00Z",
+      "2017-01-15T12:30:45Z",
+      "2019-07-10T13:44:56Z"
+    ],
+    "temporal_resolution": [
+      "monthly"
+    ]
   },
   "links": [
     {

@@ -5,7 +5,7 @@
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/pointcloud/v2.0.0/schema.json",
     "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json",
-    "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json"
+    "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
   ],
   "id": "161112_170118",
   "geometry": {
@@ -42,7 +42,7 @@
     52.08238579376915
   ],
   "properties": {
-    "topo4d:tz": "Europe/Amsterdam",
+    "topo4d:timezone": "Europe/Amsterdam",
     "topo4d:data_type": "pointcloud",
     "topo4d:acquisition_mode": "TLS",
     "topo4d:global_trafo": [
@@ -81,7 +81,7 @@
     "topo4d:trafometa": {
       "reference_epoch": {
         "rel": "161111_200058",
-        "href": "c:/Users/jiapan/02_projects/2025_4DWORKS/4D-WORKS/demo/kijkduin/data/161111_200058.json",
+        "href": "./161111_200058.json",
         "type": "application/json",
         "title": "Reference Epoch"
       },

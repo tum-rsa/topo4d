@@ -2,6 +2,9 @@
   "type": "Collection",
   "id": "Isar_m3c2_collection",
   "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
+  ],
   "description": "### Isar M3C2 Products Collection\n\nA collection of M3C2 products from Isar riverbank, near Wallgau, Germany.\n",
   "links": [
     {
@@ -56,17 +59,15 @@
     }
   ],
   "summaries": {
-    "num_items": {
-      "count": 2
-    },
-    "timestamp_list": {
-      "list": [
-        "2024-11-05T00:00:00",
-        "2025-03-25T00:00:00"
-      ]
-    },
-    "temporal_resolution": {
-      "resolution": "half-annual"
-    }
+    "num_items": [
+      2
+    ],
+    "timestamp_list": [
+      "2024-11-05T00:00:00",
+      "2025-03-25T00:00:00"
+    ],
+    "temporal_resolution": [
+      "half-annual"
+    ]
   }
 }

@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.0]
+
+### Added
+
+- `topo4d:orientation` (string) and `topo4d:global_trafo` (4x4 number matrix) are defined in the JSON schema
+- `attribute_list` documented as a Collection Summary field
+
+### Changed
+
+- Collection Summaries follow STAC Core: `num_items` is `[Integer]`, `temporal_resolution` is `[String]`, `timestamp_list` and `attribute_list` are `[String]` (e.g., `"num_items": [150]`, `"temporal_resolution": ["6hr"]`)
+- Summaries are now actually validated by the schema whenever present
+- `topo4d:timezone` replaces `topo4d:tz` in the schema and examples (as announced in v0.1.0)
+- `reference_epoch` and `derived_from` accept a Link object or a URI string
+- Transformation fields have fixed shapes: `transformation` 4x4, `affine_transformation` 4x4 or 3x4, `rotation` 3x3, `translation` and `reduction_point` 3-vectors
+- Undefined `topo4d:*` fields are rejected
+- Update the identifier
+
 ## [v0.2.0]
 
 ### Changed
@@ -45,4 +62,5 @@ The pre-release version for testing the accessibility and validation of this STA
 
 [v0.1.0]: <https://github.com/tum-rsa/topo4d/v0.1.0>
 [v0.2.0]: <https://github.com/tum-rsa/topo4d/v0.2.0>
+[v0.3.0]: <https://github.com/tum-rsa/topo4d/v0.3.0>
 [Unreleased]: <https://github.com/tum-rsa/topo4d...HEAD>

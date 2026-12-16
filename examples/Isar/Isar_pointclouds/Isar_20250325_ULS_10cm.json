@@ -5,7 +5,7 @@
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
     "https://stac-extensions.github.io/pointcloud/v2.0.0/schema.json",
     "https://stac-extensions.github.io/timestamps/v1.1.0/schema.json",
-    "https://tum-rsa.github.io/topo4d/v0.2.0/schema.json"
+    "https://tum-rsa.github.io/topo4d/v0.3.0/schema.json"
   ],
   "id": "Isar_20250325_ULS_10cm",
   "geometry": {
@@ -42,7 +42,7 @@
     47.53281392856261
   ],
   "properties": {
-    "topo4d:tz": "UTC+1",
+    "topo4d:timezone": "UTC+1",
     "topo4d:data_type": "pointcloud",
     "topo4d:acquisition_mode": "ULS",
     "topo4d:orientation": "Nadir+Oblique",
@@ -58,7 +58,7 @@
     "topo4d:trafometa": {
       "reference_epoch": {
         "rel": "Isar_20241105_UPH_10cm",
-        "href": "c:/Users/jiapan/02_projects/2025_4DWORKS/4D-WORKS/demo/Isar/data/Isar_pointclouds/Isar_20241105_UPH_10cm.json",
+        "href": "./Isar_20241105_UPH_10cm.json",
         "type": "application/json",
         "title": "Reference Epoch"
       },
